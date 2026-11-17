@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puterea bananelor în lume</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Desenul bananei: îl definim o singură dată și îl refolosim (în logo și în caseta cu date) -->
+  <svg class="ascuns" aria-hidden="true">
+    <defs>
+      <linearGradient id="coaja" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe680"/>
+        <stop offset="0.55" stop-color="#f6c744"/>
+        <stop offset="1" stop-color="#e0a800"/>
+      </linearGradient>
+    </defs>
+    <symbol id="banana" viewBox="0 0 120 80">
+      <path d="M98 10 L106 12 C110 56 62 84 14 62 C12 61 13 58 16 58 C56 64 92 46 98 10 Z" fill="url(#coaja)"/>
+      <path d="M24 61 C58 66 92 50 100 20" fill="none" stroke="#fff4b8" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <rect x="97" y="3" width="9" height="10" rx="2" fill="#7a5a2a"/>
+      <circle cx="15" cy="60" r="3" fill="#5a4020"/>
+    </symbol>
+  </svg>
+
+  <!-- Bara de sus: meniu (doar pe telefon), logo, căutare -->
+  <header class="topbar">
+    <button class="meniu-btn" id="meniu-btn" type="button" aria-label="Deschide cuprinsul"
+      aria-controls="sidebar" aria-expanded="false">☰</button>
+    <a class="logo" href="#inceput">
+      <span class="logo-icon"><svg aria-hidden="true"><use href="#banana"/></svg></span>
+      <span class="logo-text">
+        <span class="logo-nume">Bananopedia</span>
+        <span class="logo-slogan">enciclopedia galbenă</span>
+      </span>
+    </a>
+    <!-- Simbolul site-ului: câte banane s-au mâncat în lume de când ai deschis pagina -->
+    <div class="top-counter" title="Banane mâncate în lume de când ai deschis pagina">
+      <svg class="top-counter-icon" aria-hidden="true"><use href="#banana"/></svg>
+      <span class="top-counter-text">
+        <span class="ascuns">Banane mâncate în lume de când ai deschis pagina:</span>
+        <span class="top-counter-number" id="top-count">0</span>
+        <span class="top-counter-label" aria-hidden="true">banane mâncate</span>
+      </span>
+    </div>
+    <form class="cautare" id="cautare" role="search">
+      <label for="cautare-text" class="ascuns">Caută în articol</label>
+      <input id="cautare-text" type="search" placeholder="Caută în Bananopedia…" autocomplete="off">
+      <button type="submit" aria-label="Caută">🔍</button>
+      <span class="cautare-mesaj" id="cautare-mesaj" aria-live="polite"></span>
+    </form>
+    <!-- Bara subțire de jos: arată cât ai citit din pagină -->
+    <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <div class="layout">
+    <!-- Coloana din stânga: cuprinsul -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="toc" aria-label="Cuprins">
+        <p class="toc-titlu">Cuprins</p>
+        <a href="#inceput">Început</a>
+        <ol>
+          <li><a href="#pe-scurt">Pe scurt</a></li>
+          <li><a href="#descriere">Descriere</a></li>
+          <li><a href="#istorie">Istorie</a></li>
+          <li><a href="#nutritie">Nutriție</a></li>
+          <li><a href="#economie">Economie și politică</a>
+            <ol>
+              <li><a href="#productie">Producție</a></li>
+              <li><a href="#republica-bananiera">Republica bananieră</a></li>
+            </ol>
+          </li>
+          <li><a href="#stiinta">Știință</a>
+            <ol>
+              <li><a href="#o-singura-clona">O singură clonă</a></li>
+              <li><a href="#banana-radioactiva">Banana „radioactivă”</a></li>
+            </ol>
+          </li>
+          <li><a href="#stiati-ca">Știați că?</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+          <li><a href="#joc">Joc: Prinde bananele</a></li>
+          <li><a href="#vezi-si">Vezi și</a></li>
+          <li><a href="#note">Note</a></li>
+          <li><a href="#legaturi-externe">Legături externe</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <!-- Coloana principală: articolul -->
+    <main class="article">
+      <header class="article-cap" id="inceput">
+        <nav class="taburi" aria-label="Taburi articol">
+          <a class="activ" href="#inceput" aria-current="page">Articol</a>
+          <a href="#stiati-ca">Știați că?</a>
+          <a href="#quiz">Quiz ❓</a>
+          <a href="#joc">Joc 🎮</a>
+          <a href="#note">Surse</a>
+        </nav>
+        <h1>Puterea bananelor în lume</h1>
+        <p class="tagline">Din Bananopedia, enciclopedia galbenă</p>
+        <!-- Subtitlu: o frază scurtă sub titlul mare -->
+        <p class="subtitle">Cum a ajuns un fruct banal să schimbe istoria, politica și farfuriile noastre</p>
+      </header>
+
+      <p class="hatnote">Acest articol este despre fruct. Pentru planta care îl produce, vezi secțiunea
+        <a href="#descriere">Descriere</a>.</p>
+
+      <!-- Caseta cu date din dreapta (infobox) -->
+      <aside class="infobox" aria-label="Date pe scurt despre banană">
+        <p class="infobox-titlu">Banana</p>
+        <figure class="infobox-imagine">
+          <svg viewBox="0 0 120 80" role="img" aria-label="Desen cu o banană"><use href="#banana"/></svg>
+          <figcaption>Banana Cavendish, soiul cel mai răspândit în comerț</figcaption>
+        </figure>
+        <table>
+          <tr><th colspan="2" class="infobox-grup">Clasificare științifică</th></tr>
+          <tr><th>Regn</th><td>Plantae</td></tr>
+          <tr><th>Ordin</th><td>Zingiberales</td></tr>
+          <tr><th>Familie</th><td>Musaceae</td></tr>
+          <tr><th>Gen</th><td><i>Musa</i></td></tr>
+          <tr><th colspan="2" class="infobox-grup">În cifre</th></tr>
+          <tr><th>Origine</th><td>Asia de Sud-Est și Noua Guinee</td></tr>
+          <tr><th>Producție mondială</th><td>peste 130 mil. tone pe an<sup class="ref" id="ref-1"><a href="#nota-1">[1]</a></sup></td></tr>
+          <tr><th>Cel mai mare producător</th><td>India</td></tr>
+          <tr><th>Cel mai mare exportator</th><td>Ecuador</td></tr>
+          <tr><th>Soi dominant</th><td>Cavendish</td></tr>
+          <tr><th colspan="2" class="infobox-grup">În timp real</th></tr>
+          <tr>
+            <td colspan="2" class="infobox-contor">
+              Banane mâncate în lume de când ai deschis pagina
+              <span class="big" id="count">0</span>
+              <span class="mic">Estimare: ~100 de miliarde de banane pe an ≈ 3.170 pe secundă.</span>
+            </td>
+          </tr>
+        </table>
+      </aside>
+
+      <p class="lead">Un fruct galben, curbat și aparent inofensiv. Și totuși a răsturnat guverne,
+        a hrănit sute de milioane de oameni și ține în emoție o industrie întreagă.</p>
+      <p><b>Banana</b> este fructul alungit și comestibil al unor plante ierboase mari din genul <i>Musa</i>.
+        Este cel mai consumat fruct din lume. În țările în curs de dezvoltare, doar orezul, grâul și porumbul
+        sunt culturi mai importante.<sup class="ref" id="ref-2"><a href="#nota-2">[2]</a></sup></p>
+      <p>Dincolo de farfurie, banana a influențat politica unor țări întregi și a dat naștere expresiei
+        „republică bananieră”.<sup class="ref" id="ref-3"><a href="#nota-3">[3]</a></sup> Azi este amenințată
+        de o boală care ar putea lovi aproape toate bananele din comerț.<sup class="ref" id="ref-4"><a href="#nota-4">[4]</a></sup></p>
+
+      <section id="pe-scurt">
+        <h2>Pe scurt</h2>
+        <p>Patru feluri în care banana conduce lumea:</p>
+        <div class="cards">
+          <article class="card galben">
+            <h3>🍽️ Hrană</h3>
+            <p>Banana este unul dintre cele mai importante alimente de bază din lume. În unele țări din Africa,
+              bananele de gătit (plantain) asigură o parte mare din caloriile zilnice.</p>
+          </article>
+          <article class="card mango">
+            <h3>🏛️ Politică</h3>
+            <p>Expresia „republică bananieră” a apărut în 1904, inspirată de țări din America Centrală
+              în care companiile de banane aveau mai multă putere decât guvernele.</p>
+          </article>
+          <article class="card verde">
+            <h3>🧬 O singură clonă</h3>
+            <p>Aproape toate bananele exportate sunt din soiul Cavendish — practic clone genetice.
+              O singură boală le poate amenința pe toate deodată.</p>
+          </article>
+          <article class="card coral">
+            <h3>☢️ Știință</h3>
+            <p>Bananele conțin potasiu, inclusiv puțin potasiu-40 radioactiv. Fizicienii au inventat
+              în glumă „doza echivalentă a unei banane” ca unitate de măsură.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="descriere">
+        <h2>Descriere</h2>
+        <p>Bananierul arată ca un copac, dar nu este. „Trunchiul” lui este o <b>pseudotulpină</b>, formată din
+          frunze strâns înfășurate una peste alta. Bananierul este cea mai mare plantă ierboasă cu flori din lume,
+          iar unele soiuri trec de 5 metri înălțime.<sup class="ref" id="ref-5"><a href="#nota-5">[5]</a></sup></p>
+        <p>Fructele cresc în ciorchini mari. Un ciorchine are mai multe rânduri numite „mâini”, iar fiecare banană
+          este un „deget”. Un singur ciorchine poate avea zeci de banane, uneori chiar peste o sută.</p>
+        <p>Botanic vorbind, banana este o <b>bacă</b>, la fel ca roșia sau strugurele. Bananele sălbatice au semințe
+          mari și tari. Cele din comerț au doar câteva puncte negre mici, din care nu mai poate crește o plantă nouă.</p>
+      </section>
+
+      <section id="istorie">
+        <h2>Istorie</h2>
+        <ol class="timeline">
+          <li><strong>~5000 î.Hr.</strong> Bananele sunt domesticite în Asia de Sud-Est și Noua Guinee.<sup class="ref"><a href="#nota-5">[5]</a></sup></li>
+          <li><strong>1899</strong> Se înființează United Fruit Company, firma americană care va domina comerțul
+            cu banane din America Centrală.<sup class="ref" id="ref-6"><a href="#nota-6">[6]</a></sup></li>
+          <li><strong>1904</strong> Scriitorul O. Henry inventează termenul „banana republic”.<sup class="ref"><a href="#nota-3">[3]</a></sup></li>
+          <li><strong>Anii 1950</strong> Boala Panama distruge soiul Gros Michel, banana preferată a lumii.<sup class="ref" id="ref-7"><a href="#nota-7">[7]</a></sup></li>
+          <li><strong>Azi</strong> Cavendish domină piața, iar o nouă tulpină a bolii (TR4) îl amenință.<sup class="ref"><a href="#nota-4">[4]</a></sup></li>
+        </ol>
+      </section>
+
+      <section id="nutritie">
+        <h2>Nutriție</h2>
+        <p>O banană medie (cam 120 g fără coajă) are în jur de 105 kcal. Este o sursă bună de potasiu și de
+          vitamina B6 și dă energie rapid, de aceea o vezi des la sportivi.<sup class="ref" id="ref-8"><a href="#nota-8">[8]</a></sup></p>
+        <div class="tabel-cutie">
+          <table>
+            <caption>Valori nutritive la 100 g de banană crudă (aproximativ)</caption>
+            <thead>
+              <tr><th>Nutrient</th><th>Cantitate</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Energie</td><td>89 kcal</td></tr>
+              <tr><td>Glucide</td><td>22,8 g</td></tr>
+              <tr><td>– din care zaharuri</td><td>12,2 g</td></tr>
+              <tr><td>Fibre</td><td>2,6 g</td></tr>
+              <tr><td>Proteine</td><td>1,1 g</td></tr>
+              <tr><td>Grăsimi</td><td>0,3 g</td></tr>
+              <tr><td>Potasiu</td><td>358 mg</td></tr>
+              <tr><td>Vitamina B6</td><td>0,4 mg</td></tr>
+              <tr><td>Vitamina C</td><td>8,7 mg</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="economie">
+        <h2>Economie și politică</h2>
+        <section id="productie">
+          <h3>Producție</h3>
+          <p>În fiecare an, în lume se produc peste 130 de milioane de tone de banane.<sup class="ref"><a href="#nota-1">[1]</a></sup>
+            Cele mai multe nu ajung la export: sunt mâncate chiar în țările unde cresc. Cel mai mare producător
+            este India, iar cel mai mare exportator este Ecuadorul.</p>
+          <p class="bare-titlu">Cei mai mari producători (milioane de tone, 2024)</p>
+          <!-- Lățimea fiecărei bare = cantitatea țării, raportată la India (100%) -->
+          <ul class="bare">
+            <li><span>India</span><span class="bara"><span style="width: 100%"></span></span><span>≈ 37</span></li>
+            <li><span>China</span><span class="bara"><span style="width: 32%"></span></span><span>≈ 12</span></li>
+            <li><span>Indonezia</span><span class="bara"><span style="width: 25%"></span></span><span>≈ 9</span></li>
+          </ul>
+        </section>
+        <section id="republica-bananiera">
+          <h3>Republica bananieră</h3>
+          <p>Expresia „republică bananieră” a fost inventată în 1904 de scriitorul american O. Henry, inspirat de
+            Honduras.<sup class="ref"><a href="#nota-3">[3]</a></sup> Ea descrie o țară instabilă, condusă de fapt de
+            interesele unor companii străine.</p>
+          <p>La începutul secolului XX, companii ca United Fruit Company dețineau în America Centrală plantații uriașe,
+            căi ferate și porturi. În 1954, guvernul ales al Guatemalei a fost răsturnat printr-o lovitură de stat
+            susținută de SUA, după ce o reformă agrară amenințase pământurile companiei.<sup class="ref"><a href="#nota-6">[6]</a></sup></p>
+        </section>
+      </section>
+
+      <section id="stiinta">
+        <h2>Știință</h2>
+        <section id="o-singura-clona">
+          <h3>O singură clonă</h3>
+          <p>Aproape toate bananele exportate sunt din soiul Cavendish. Ele nu au semințe viabile, așa că se
+            înmulțesc doar prin lăstari: practic, sunt clone genetice. Avantajul e că toate arată și au gust la fel.
+            Dezavantajul: o boală care atacă o plantă le poate ataca pe toate.</p>
+          <p>S-a mai întâmplat o dată. Până în anii 1950, banana preferată a lumii era Gros Michel. Ea a fost
+            distrusă de <b>boala Panama</b>, provocată de o ciupercă din sol.<sup class="ref"><a href="#nota-7">[7]</a></sup>
+            Azi, o tulpină nouă a acestei ciuperci, numită TR4, atacă și soiul Cavendish. S-a răspândit din Asia
+            până în Africa și America Latină, iar cercetătorii caută soiuri rezistente.<sup class="ref"><a href="#nota-4">[4]</a></sup></p>
+        </section>
+        <section id="banana-radioactiva">
+          <h3>Banana „radioactivă”</h3>
+          <p>Bananele conțin mult potasiu, iar o parte foarte mică din potasiul natural este izotopul radioactiv
+            potasiu-40. De aici gluma fizicienilor: <b>„doza echivalentă a unei banane”</b>, cam 0,1 microsievert.<sup class="ref" id="ref-9"><a href="#nota-9">[9]</a></sup></p>
+          <p>Nu e niciun pericol: corpul își păstrează nivelul de potasiu constant și elimină surplusul.
+            Pentru comparație, o radiografie dentară înseamnă cam cât 50 de banane.</p>
+        </section>
+      </section>
+
+      <section id="stiati-ca" class="fact-box">
+        <h2>Știați că?</h2>
+        <!-- aria-live: cititorul de ecran anunță faptul nou când se schimbă -->
+        <p id="fact" aria-live="polite">Apasă butonul de mai jos.</p>
+        <button id="fact-btn" type="button">Încă un fapt 🍌</button>
+      </section>
+
+      <!-- Quiz: întrebările și logica sunt în quiz.js -->
+      <section id="quiz" class="quiz">
+        <h2>Quiz: cât de bine cunoști banana?</h2>
+        <p class="quiz-progress" id="quiz-progress"></p>
+        <p class="quiz-question" id="quiz-question">Quiz-ul are nevoie de JavaScript ca să funcționeze.</p>
+        <div class="quiz-answers" id="quiz-answers"></div>
+        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+        <button id="quiz-next" type="button" hidden>Următoarea întrebare →</button>
+      </section>
+
+      <!-- Jocul: desenat pe un <canvas>, logica e în joc.js -->
+      <section id="joc">
+        <h2>Joc: Prinde bananele</h2>
+        <p>Mișcă coșul cu mouse-ul, cu degetul sau cu săgețile ← →.
+          Banana galbenă: <b>+1</b>. Banana aurie: <b>+5</b>. Banana maro e stricată, ocolește-o!
+          Ai 3 vieți: pierzi una când scapi o banană bună sau când prinzi una stricată.</p>
+        <div class="joc-panou">
+          <span>Scor: <b id="joc-scor">0</b></span>
+          <span>Record: <b id="joc-record">0</b></span>
+          <span>Vieți: <span id="joc-vieti">❤️❤️❤️</span></span>
+        </div>
+        <div class="joc-zona">
+          <canvas id="joc-canvas" width="600" height="400" role="img" aria-label="Jocul Prinde bananele"></canvas>
+          <div class="joc-ecran" id="joc-ecran">
+            <p class="joc-titlu" id="joc-titlu">Prinde bananele! 🍌</p>
+            <p id="joc-text" aria-live="polite">Câte banane poți prinde înainte să rămâi fără vieți?</p>
+            <button id="joc-start" type="button">Începe jocul</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="vezi-si">
+        <h2>Vezi și</h2>
+        <ul>
+          <li><a href="https://ro.wikipedia.org/wiki/Bananier">Bananier</a> – planta care face bananele</li>
+          <li><a href="https://ro.wikipedia.org/wiki/Banan%C4%83_de_g%C4%83tit">Banană de gătit</a> (plantain)</li>
+          <li><a href="https://ro.wikipedia.org/wiki/Lista_fructelor">Lista fructelor</a></li>
+        </ul>
+      </section>
+
+      <section id="note">
+        <h2>Note</h2>
+        <!-- Săgeata ↑ te duce înapoi la locul din text unde apare nota -->
+        <ol class="note-lista">
+          <li id="nota-1"><a class="inapoi" href="#ref-1" aria-label="Înapoi la text">↑</a>
+            „Crops and livestock products”, FAOSTAT – Organizația ONU pentru Alimentație și Agricultură (FAO), date pentru 2024.
+            <a href="https://www.fao.org/faostat/en/#data/QCL">fao.org/faostat</a></li>
+          <li id="nota-2"><a class="inapoi" href="#ref-2" aria-label="Înapoi la text">↑</a>
+            „Banană”, Wikipedia în limba română. <a href="https://ro.wikipedia.org/wiki/Banan%C4%83">ro.wikipedia.org</a></li>
+          <li id="nota-3"><a class="inapoi" href="#ref-3" aria-label="Înapoi la text">↑</a>
+            „Banana republic”, Wikipedia în limba engleză. <a href="https://en.wikipedia.org/wiki/Banana_republic">en.wikipedia.org</a></li>
+          <li id="nota-4"><a class="inapoi" href="#ref-4" aria-label="Înapoi la text">↑</a>
+            „Panama disease”, Wikipedia în limba engleză. <a href="https://en.wikipedia.org/wiki/Panama_disease">en.wikipedia.org</a></li>
+          <li id="nota-5"><a class="inapoi" href="#ref-5" aria-label="Înapoi la text">↑</a>
+            „Banana”, Wikipedia în limba engleză. <a href="https://en.wikipedia.org/wiki/Banana">en.wikipedia.org</a></li>
+          <li id="nota-6"><a class="inapoi" href="#ref-6" aria-label="Înapoi la text">↑</a>
+            „United Fruit Company”, Wikipedia în limba engleză. <a href="https://en.wikipedia.org/wiki/United_Fruit_Company">en.wikipedia.org</a></li>
+          <li id="nota-7"><a class="inapoi" href="#ref-7" aria-label="Înapoi la text">↑</a>
+            „Gros Michel banana”, Wikipedia în limba engleză. <a href="https://en.wikipedia.org/wiki/Gros_Michel_banana">en.wikipedia.org</a></li>
+          <li id="nota-8"><a class="inapoi" href="#ref-8" aria-label="Înapoi la text">↑</a>
+            „Bananas, raw”, USDA FoodData Central (Departamentul Agriculturii al SUA). <a href="https://fdc.nal.usda.gov/">fdc.nal.usda.gov</a></li>
+          <li id="nota-9"><a class="inapoi" href="#ref-9" aria-label="Înapoi la text">↑</a>
+            „Banana equivalent dose”, Wikipedia în limba engleză. <a href="https://en.wikipedia.org/wiki/Banana_equivalent_dose">en.wikipedia.org</a></li>
+        </ol>
+      </section>
+
+      <section id="legaturi-externe">
+        <h2>Legături externe</h2>
+        <ul>
+          <li><a href="https://ro.wikipedia.org/wiki/Banan%C4%83">Articolul „Banană”</a> pe Wikipedia în limba română</li>
+          <li><a href="https://www.fao.org/faostat/en/#data/QCL">FAOSTAT</a> – date despre producția agricolă a lumii</li>
+        </ul>
+      </section>
+
+      <!-- Bara de categorii de la finalul articolului -->
+      <div class="categorii">
+        <b>Categorii:</b>
+        <span>Fructe</span>
+        <span>Plante tropicale</span>
+        <span>Istorie economică</span>
+      </div>
+    </main>
+  </div>
+
+  <footer class="subsol">
+    <p>Ultima modificare a paginii: 17 noiembrie 2026.</p>
+    <p>Făcut cu Claude Code, ca test. Cifrele sunt aproximative.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="joc.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>

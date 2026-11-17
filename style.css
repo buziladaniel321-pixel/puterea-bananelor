@@ -1,0 +1,605 @@
+/* =========================================================
+   Bananopedia: aranjare de enciclopedie, paleta „Tropical cald”
+   ========================================================= */
+
+/* Culorile, într-un singur loc. Schimbi aici și se schimbă peste tot. */
+:root {
+  --fundal: #fdf6e7;        /* crem cald, fundalul paginii */
+  --suprafata: #fffcf5;     /* „hârtia” articolului, casete, carduri */
+  --text: #3b2a1a;          /* maro închis */
+  --text-slab: #7a6450;     /* text secundar */
+  --galben: #f6c744;        /* banană */
+  --mango: #f08a3c;
+  --coral: #c8553d;
+  --verde: #4a7a2c;         /* frunză */
+  --piersica: #fde3c8;      /* fundal pentru elementul activ */
+  --linie: #f0dfbf;         /* linii și chenare */
+  --link: #b04a2f;          /* teracotă */
+  --link-hover: #d4661f;    /* mango închis */
+  --umbra: 0 4px 18px rgba(140, 80, 20, 0.10); /* umbră caldă, nu gri */
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px; /* ca titlurile să nu ajungă sub bara de sus */
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  line-height: 1.65;
+  /* fundal crem, cu două „pete” de lumină caldă în colțuri */
+  background:
+    radial-gradient(circle at 0% 0%, #fff0c2 0, transparent 420px),
+    radial-gradient(circle at 100% 10%, #ffe2c6 0, transparent 380px),
+    var(--fundal);
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+
+/* Contur clar când navighezi cu tastatura (Tab) */
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-radius: 4px; }
+
+/* Ascunde vizual un element, dar îl lasă pentru cititoarele de ecran */
+.ascuns {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Bara de sus ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: linear-gradient(90deg, var(--galben), var(--mango));
+  box-shadow: 0 2px 12px rgba(140, 80, 20, 0.18);
+}
+
+/* Bara de progres a citirii, lipită de marginea de jos a barei de sus */
+.progress-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--coral);
+  transform: scaleX(0);
+  transform-origin: left; /* se umple de la stânga la dreapta */
+}
+
+.meniu-btn {
+  display: none; /* apare doar pe ecrane mici */
+  min-width: 44px;  /* zonă destul de mare pentru deget */
+  min-height: 44px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; color: var(--text); }
+.logo:hover { color: var(--text); text-decoration: none; }
+.logo-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--suprafata);
+  box-shadow: 0 2px 6px rgba(140, 80, 20, 0.2);
+}
+.logo-icon svg { width: 32px; height: 22px; }
+.logo-nume { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+.logo-slogan { display: block; font-size: 0.75rem; letter-spacing: 0.05em; }
+
+/* Căutarea: căsuță rotunjită + buton lipit de ea */
+/* Simbolul site-ului: contorul de banane, mereu vizibil în bara de sus */
+.top-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto; /* împinge contorul și căutarea spre dreapta */
+  padding: 4px 16px 4px 10px;
+  border-radius: 999px;
+  background: var(--suprafata);
+  box-shadow: 0 2px 6px rgba(140, 80, 20, 0.2);
+  white-space: nowrap;
+}
+.top-counter-icon {
+  width: 30px;
+  height: 20px;
+  flex-shrink: 0;
+  animation: legana 4s ease-in-out infinite; /* banana se leagănă ușor */
+}
+@keyframes legana {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(8deg); }
+}
+.top-counter-number {
+  display: block;
+  color: var(--link);   /* teracotă: contrast bun pe fundalul deschis */
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums; /* cifrele nu „sar” când numărul crește */
+}
+.top-counter-label { display: block; color: var(--text-slab); font-size: 0.7rem; line-height: 1.1; }
+
+.cautare { position: relative; display: flex; flex: 0 1 360px; min-width: 0; }
+.cautare input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 16px;
+  border: 2px solid transparent;
+  border-radius: 999px 0 0 999px;
+  background: var(--suprafata);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.cautare input:focus { outline: none; border-color: var(--coral); }
+.cautare button {
+  padding: 0 16px;
+  border: none;
+  border-radius: 0 999px 999px 0;
+  background: var(--text);
+  color: var(--galben);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.cautare button:hover { background: var(--verde); }
+.cautare-mesaj {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--galben);
+  font-size: 0.85rem;
+}
+.cautare-mesaj:empty { display: none; }
+
+/* ---------- Așezarea pe coloane: cuprins | articol ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ---------- Cuprinsul (stânga) ---------- */
+.sidebar {
+  position: sticky;
+  top: 84px;                       /* rămâne pe ecran când derulezi */
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--linie);
+  border-radius: 16px;
+  background: var(--suprafata);
+  box-shadow: var(--umbra);
+}
+.toc-titlu { margin: 0 0 8px; font-family: var(--serif); font-size: 1.1rem; font-weight: 700; }
+.toc ol { margin: 0; padding: 0; list-style: none; counter-reset: punct; }
+.toc ol ol { padding-left: 14px; }  /* subcapitolele, puțin mai la dreapta */
+.toc li { counter-increment: punct; }
+.toc a {
+  display: block;
+  padding: 5px 10px;
+  border-left: 3px solid transparent;
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+/* Numerotarea automată: 1, 2, 5.1, 5.2 ... */
+.toc ol a::before { content: counters(punct, "."); margin-right: 6px; color: var(--text-slab); }
+.toc a:hover { background: var(--fundal); text-decoration: none; }
+.toc a.activ { border-left-color: var(--mango); background: var(--piersica); font-weight: 600; }
+
+/* ---------- Articolul ---------- */
+.article {
+  min-width: 0;
+  padding: 8px 40px 32px;
+  border: 1px solid var(--linie);
+  border-radius: 20px;
+  background: var(--suprafata);
+  box-shadow: var(--umbra);
+}
+
+.taburi {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--linie);
+  overflow-x: auto;
+}
+.taburi a { padding: 10px 14px; border-radius: 10px 10px 0 0; color: var(--text-slab); white-space: nowrap; }
+.taburi a:hover { background: var(--fundal); color: var(--text); text-decoration: none; }
+.taburi a.activ {
+  background: var(--piersica);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 var(--mango);
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance; /* rândurile titlurilor lungi ies egale, nu un cuvânt singur jos */
+}
+/* Texte scurte: fără un cuvânt rămas singur pe ultimul rând */
+.lead, .subtitle, .card p, #fact { text-wrap: pretty; }
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); }
+.tagline { margin: 4px 0 0; color: var(--text-slab); font-size: 0.9rem; }
+/* Subtitlul de sub h1: mai mic decât titlul, dar mai mare decât textul obișnuit */
+.subtitle { margin: 8px 0 0; color: var(--verde); font-size: clamp(1.05rem, 2.5vw, 1.25rem); font-weight: 600; }
+.hatnote { margin: 16px 0; padding-left: 20px; color: var(--text-slab); font-style: italic; }
+.lead { font-size: 1.12rem; }
+
+h2 {
+  display: flow-root; /* linia de sub titlu se oprește lângă caseta cu date */
+  margin: 40px 0 14px;
+  padding-bottom: 8px;
+  font-size: 1.6rem;
+  /* linia colorată de sub titlu: galben → mango → transparent */
+  background: linear-gradient(90deg, var(--galben), var(--mango) 45%, transparent) bottom / 100% 3px no-repeat;
+}
+h3 { margin: 24px 0 8px; color: var(--coral); font-size: 1.2rem; }
+
+/* Notele mici [1], [2] din text */
+sup.ref { font-size: 0.72em; line-height: 0; }
+
+/* Linkurile spre alte site-uri primesc o săgeată mică */
+.article a[href^="http"]::after { content: " ↗"; font-size: 0.8em; }
+
+/* ---------- Caseta cu date (infobox) ---------- */
+.infobox {
+  float: right;
+  width: 300px;
+  margin: 4px 0 20px 28px;
+  border: 1px solid var(--linie);
+  border-radius: 16px;
+  background: var(--suprafata);
+  box-shadow: var(--umbra);
+  font-size: 0.9rem;
+  overflow: hidden;
+}
+.infobox-titlu {
+  margin: 0;
+  padding: 12px;
+  background: linear-gradient(90deg, var(--galben), var(--mango));
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+}
+.infobox-imagine {
+  margin: 0;
+  padding: 16px;
+  background: radial-gradient(circle, #fff3cf, var(--suprafata) 70%);
+  text-align: center;
+}
+.infobox-imagine svg { width: 100%; max-width: 200px; height: auto; }
+.infobox-imagine figcaption { color: var(--text-slab); font-size: 0.82rem; }
+.infobox table { width: 100%; border-collapse: collapse; }
+.infobox th,
+.infobox td { padding: 7px 12px; border-top: 1px solid var(--linie); text-align: left; vertical-align: top; }
+.infobox th { width: 45%; font-weight: 600; }
+.infobox tr:nth-child(even) { background: #fff7e6; }
+.infobox .infobox-grup { background: var(--piersica); font-family: var(--serif); text-align: center; }
+.infobox-contor { text-align: center; }
+.big {
+  display: block;
+  color: var(--coral);
+  font-size: 2.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums; /* cifrele nu „sar” când se schimbă */
+  line-height: 1.2;
+}
+.mic { display: block; color: var(--text-slab); font-size: 0.78rem; }
+
+/* ---------- Cardurile din „Pe scurt” ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+.card {
+  --accent: var(--galben); /* fiecare card își alege culoarea mai jos */
+  padding: 18px 20px;
+  border-top: 6px solid var(--accent);
+  border-radius: 16px;
+  background: var(--suprafata);
+  /* o nuanță foarte deschisă din culoarea cardului, care se pierde spre alb */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, var(--suprafata)), var(--suprafata) 70%);
+  box-shadow: var(--umbra);
+}
+.card.mango { --accent: var(--mango); }
+.card.verde { --accent: var(--verde); }
+.card.coral { --accent: var(--coral); }
+.card h3 { margin: 0 0 6px; color: var(--text); }
+.card p { margin: 0; font-size: 0.95rem; }
+
+/* ---------- Cronologia ---------- */
+.timeline { margin: 0; padding: 0 0 0 4px; list-style: none; }
+.timeline li { position: relative; padding: 0 0 18px 28px; border-left: 3px solid var(--linie); }
+.timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.timeline li::before { /* bulina de pe linie */
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -10px;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--suprafata);
+  border-radius: 50%;
+  background: var(--mango);
+  box-shadow: 0 0 0 2px var(--mango);
+}
+.timeline strong { display: block; color: var(--verde); font-family: var(--serif); font-size: 1.05rem; }
+
+/* ---------- Tabelul de nutriție ---------- */
+.tabel-cutie {
+  max-width: 420px;
+  margin: 16px 0;
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  overflow: hidden; /* taie colțurile tabelului ca să fie rotunjite */
+}
+.tabel-cutie table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tabel-cutie caption { padding: 10px 12px; background: var(--piersica); font-weight: 700; text-align: left; }
+.tabel-cutie th,
+.tabel-cutie td { padding: 7px 12px; border-top: 1px solid var(--linie); text-align: left; }
+.tabel-cutie thead th { background: #fff1d6; }
+.tabel-cutie tbody tr:nth-child(even) { background: #fff7e6; }
+.tabel-cutie th:last-child,
+.tabel-cutie td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Barele cu producătorii ---------- */
+.bare-titlu { margin-bottom: 8px; font-weight: 600; }
+.bare { max-width: 480px; margin: 0 0 16px; padding: 0; list-style: none; }
+.bare li {
+  display: grid;
+  grid-template-columns: 84px 1fr 40px; /* țara | bara | cifra */
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.bara { height: 14px; border-radius: 999px; background: var(--linie); overflow: hidden; }
+.bara span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--galben), var(--mango));
+  transform-origin: left;
+  transition: transform 0.9s ease-out; /* animația de „creștere” */
+}
+/* Înainte să ajungă pe ecran, barele sunt goale (clasa o pune script.js) */
+.bare.bars-hidden .bara span { transform: scaleX(0); }
+/* Barele cresc pe rând, nu toate deodată */
+.bare li:nth-child(2) .bara span { transition-delay: 0.15s; }
+.bare li:nth-child(3) .bara span { transition-delay: 0.3s; }
+.bare li > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Caseta „Știați că?” ---------- */
+.fact-box {
+  padding: 8px 24px 28px;
+  border: 1px solid var(--linie);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff1c2, var(--piersica));
+  text-align: center;
+}
+.fact-box h2 { margin-top: 16px; background: none; }
+#fact { min-height: 3.3em; font-size: 1.1rem; }
+.fact-box button,
+.joc-ecran button,
+#quiz-next {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--galben);
+  font-size: 1rem;
+  cursor: pointer;
+  /* doar proprietățile care se schimbă, nu „all” */
+  transition-property: transform, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+.fact-box button:hover,
+.joc-ecran button:hover,
+#quiz-next:hover { background: var(--verde); }
+/* Butonul „se apasă” ușor, ca unul adevărat */
+.fact-box button:active,
+.joc-ecran button:active,
+#quiz-next:active { transform: scale(0.96); }
+
+/* ---------- Quiz ---------- */
+.quiz {
+  margin-top: 32px;
+  padding: 8px 24px 24px;
+  border: 1px solid var(--linie);
+  border-radius: 20px;
+  background: var(--suprafata);
+  box-shadow: var(--umbra);
+}
+.quiz h2 { margin-top: 16px; }
+.quiz-progress { margin: 0; color: var(--text-slab); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.quiz-question { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; text-wrap: balance; }
+.quiz-answers { display: grid; gap: 10px; }
+.quiz-answers button {
+  min-height: 48px; /* ușor de apăsat pe telefon */
+  padding: 10px 16px;
+  border: 2px solid var(--linie);
+  border-radius: 12px;
+  background: var(--fundal);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition-property: transform, background-color, border-color;
+  transition-duration: 150ms;
+}
+.quiz-answers button:hover:not(:disabled) { border-color: var(--mango); background: var(--piersica); }
+.quiz-answers button:active:not(:disabled) { transform: scale(0.98); }
+.quiz-answers button:disabled { cursor: default; opacity: 0.7; }
+/* Răspunsul corect / greșit: culoare + semn (✓ / ✗), nu doar culoare */
+.quiz-answers button.correct,
+.quiz-answers button.wrong { opacity: 1; font-weight: 600; }
+.quiz-answers .correct { border-color: var(--verde); background: #e6f2dc; }
+.quiz-answers .wrong { border-color: var(--coral); background: #fbe3dc; }
+.quiz-answers .correct::after { content: "  ✓"; color: var(--verde); }
+.quiz-answers .wrong::after { content: "  ✗"; color: var(--coral); }
+.quiz-feedback { min-height: 1.6em; margin: 14px 0; }
+
+/* ---------- Jocul „Prinde bananele” ---------- */
+.joc-panou {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums; /* scorul nu mai „sare” când crește */
+}
+.joc-zona {
+  position: relative; /* ca ecranul de start să stea peste canvas */
+  max-width: 600px;
+  border: 1px solid var(--linie);
+  border-radius: 16px;
+  box-shadow: var(--umbra);
+  overflow: hidden;
+}
+.joc-zona canvas {
+  display: block;
+  width: 100%;   /* se micșorează pe telefon, păstrând proporțiile */
+  height: auto;
+  touch-action: none; /* pe telefon, degetul mișcă coșul, nu pagina */
+}
+.joc-ecran {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(255, 246, 221, 0.85);
+  text-align: center;
+}
+.joc-ecran[hidden] { display: none; } /* fără asta, display: flex ar ignora atributul hidden */
+.joc-ecran p { margin: 0 0 10px; }
+.joc-titlu { font-family: var(--serif); font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 700; }
+
+/* Secțiunea găsită de căutare „clipește” scurt */
+.gasit { border-radius: 12px; animation: stralucire 2s ease-out; }
+@keyframes stralucire {
+  from { background-color: var(--piersica); box-shadow: 0 0 0 8px var(--piersica); }
+  to   { background-color: transparent; box-shadow: 0 0 0 8px transparent; }
+}
+
+/* ---------- Note, categorii, subsol ---------- */
+.note-lista { padding-left: 24px; font-size: 0.9rem; }
+.note-lista li { margin-bottom: 6px; }
+.note-lista li:target { border-radius: 6px; background: var(--piersica); } /* nota pe care ai apăsat */
+.inapoi { margin-right: 4px; font-weight: 700; }
+
+.categorii {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 40px;
+  padding: 10px 14px;
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  background: var(--fundal);
+  font-size: 0.9rem;
+}
+.categorii span { padding: 2px 12px; border-radius: 999px; background: var(--piersica); }
+
+.subsol { padding: 8px 16px 40px; color: var(--text-slab); font-size: 0.85rem; text-align: center; }
+.subsol p { margin: 4px 0; }
+
+/* ---------- Ecrane mai mici ---------- */
+@media (max-width: 1100px) {
+  .infobox { width: 260px; }
+}
+
+/* Tabletă și telefon: cuprinsul devine un meniu care glisează din stânga */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .meniu-btn { display: block; }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5; /* sub bara de sus, ca butonul ☰ să rămână vizibil */
+    width: min(300px, 85vw);
+    max-height: none;
+    padding-top: 84px;
+    border-radius: 0 16px 16px 0;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+  .sidebar.deschis { transform: none; visibility: visible; }
+}
+
+/* Telefon: caseta cu date trece deasupra textului */
+@media (max-width: 700px) {
+  .article { padding: 4px 16px 24px; border-radius: 16px; }
+  .infobox { float: none; width: auto; margin: 0 0 24px; }
+  .logo-slogan { display: none; }
+}
+
+/* Telefon foarte îngust: din logo rămâne doar iconița */
+@media (max-width: 480px) {
+  .logo-text { display: none; }
+  /* Contorul rămâne, dar mai compact: fără textul „banane mâncate” */
+  .top-counter { gap: 6px; padding: 6px 12px 6px 8px; }
+  .top-counter-label { display: none; }
+  .top-counter-number { font-size: 0.95rem; }
+  .topbar { gap: 8px; }
+}
+
+/* Telefon foarte mic (~320px): contorul ține loc de logo, ca să încapă și căutarea */
+@media (max-width: 380px) {
+  .logo { display: none; }
+}
+
+/* Pentru cine a cerut în sistem mai puține animații */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sidebar { transition: none; }
+  .gasit { animation: none; }
+  .bara span { transition: none; }
+  .top-counter-icon { animation: none; }
+  button { transition: none !important; }
+}
