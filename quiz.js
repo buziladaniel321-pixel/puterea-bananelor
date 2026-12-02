@@ -108,8 +108,10 @@ function showResult() {
   questionEl.textContent = `Ai răspuns corect la ${points} din ${QUESTIONS.length} întrebări.`;
   answersEl.replaceChildren();
   feedbackEl.className = "quiz-feedback";
-  if (points === QUESTIONS.length) feedbackEl.textContent = "Perfect! Ești un adevărat expert în banane. 🍌👑";
-  else if (points >= 3) feedbackEl.textContent = "Foarte bine! Mai citești puțin și ajungi expert. 🍌";
+  if (points === QUESTIONS.length) {
+    feedbackEl.textContent = "Perfect! Ești un adevărat expert în banane. 🍌👑";
+    rainBananas(40); // din common.js: plouă cu banane de bucurie
+  } else if (points >= 3) feedbackEl.textContent = "Foarte bine! Mai citești puțin și ajungi expert. 🍌";
   else feedbackEl.textContent = "Mai citește articolul și încearcă din nou! 📖";
   nextBtn.textContent = "Încearcă din nou 🔄";
 }

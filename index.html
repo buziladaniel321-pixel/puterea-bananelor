@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Puterea bananelor în lume</title>
+  <meta name="description" content="Cum a ajuns un fruct banal să schimbe istoria, politica și farfuriile noastre. Articol, quiz și două jocuri cu banane.">
+  <!-- Previzualizarea când trimiți linkul (WhatsApp, Facebook, Messenger) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bananopedia">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:title" content="Puterea bananelor în lume 🍌">
+  <meta property="og:description" content="Cum a ajuns un fruct banal să schimbe istoria, politica și farfuriile noastre. Cu quiz și jocuri.">
+  <meta property="og:url" content="https://puterea-bananelor.vercel.app/">
+  <meta property="og:image" content="https://puterea-bananelor.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bananopedia: Puterea bananelor în lume">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,6 +28,10 @@
         <stop offset="0.55" stop-color="#f6c744"/>
         <stop offset="1" stop-color="#e0a800"/>
       </linearGradient>
+      <!-- Conturul bananei: miezul de la banana curățată nu iese din el -->
+      <clipPath id="banana-clip">
+        <path d="M98 10 L106 12 C110 56 62 84 14 62 C12 61 13 58 16 58 C56 64 92 46 98 10 Z"/>
+      </clipPath>
     </defs>
     <symbol id="banana" viewBox="0 0 120 80">
       <path d="M98 10 L106 12 C110 56 62 84 14 62 C12 61 13 58 16 58 C56 64 92 46 98 10 Z" fill="url(#coaja)"/>
@@ -28,8 +45,16 @@
   <header class="topbar">
     <button class="meniu-btn" id="meniu-btn" type="button" aria-label="Deschide cuprinsul"
       aria-controls="sidebar" aria-expanded="false">☰</button>
-    <a class="logo" href="#inceput">
-      <span class="logo-icon"><svg aria-hidden="true"><use href="#banana"/></svg></span>
+    <a class="logo" id="logo" href="#inceput">
+      <!-- La click, banana din logo se curăță (vezi .is-peeled în style.css) -->
+      <span class="logo-icon" id="logo-icon">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <use href="#banana"/>
+          <path class="peel-flesh" d="M76 0 H120 V46 L84 35 Z" clip-path="url(#banana-clip)"/>
+          <path class="peel-flap peel-flap-left" d="M86 37 C78 36 70 40 62 50 C72 48 80 45 89 41 Z"/>
+          <path class="peel-flap peel-flap-right" d="M99 41 C108 47 114 56 113 68 C108 60 102 52 93 45 Z"/>
+        </svg>
+      </span>
       <span class="logo-text">
         <span class="logo-nume">Bananopedia</span>
         <span class="logo-slogan">enciclopedia galbenă</span>
@@ -52,6 +77,9 @@
     </form>
     <!-- Bara subțire de jos: arată cât ai citit din pagină -->
     <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+    <!-- Maimuța aleargă pe bara de progres spre banana de la capăt -->
+    <span class="progress-monkey" id="progress-monkey" aria-hidden="true">🐒</span>
+    <svg class="progress-goal" viewBox="0 0 120 80" aria-hidden="true"><use href="#banana"/></svg>
   </header>
 
   <div class="layout">
@@ -80,6 +108,7 @@
           <li><a href="#stiati-ca">Știați că?</a></li>
           <li><a href="#quiz">Quiz</a></li>
           <li><a href="#joc">Joc: Prinde bananele</a></li>
+          <li><a href="monkey-run.html">Joc nou: Maimuța fugară 🐒</a></li>
           <li><a href="#vezi-si">Vezi și</a></li>
           <li><a href="#note">Note</a></li>
           <li><a href="#legaturi-externe">Legături externe</a></li>
@@ -95,12 +124,17 @@
           <a href="#stiati-ca">Știați că?</a>
           <a href="#quiz">Quiz ❓</a>
           <a href="#joc">Joc 🎮</a>
+          <a href="monkey-run.html">Maimuța 🐒</a>
           <a href="#note">Surse</a>
         </nav>
         <h1>Puterea bananelor în lume</h1>
         <p class="tagline">Din Bananopedia, enciclopedia galbenă</p>
         <!-- Subtitlu: o frază scurtă sub titlul mare -->
         <p class="subtitle">Cum a ajuns un fruct banal să schimbe istoria, politica și farfuriile noastre</p>
+        <div class="share-row">
+          <button class="share-btn" id="share-btn" type="button">📤 Distribuie articolul</button>
+          <span class="share-msg" id="share-msg" aria-live="polite"></span>
+        </div>
       </header>
 
       <p class="hatnote">Acest articol este despre fruct. Pentru planta care îl produce, vezi secțiunea
@@ -110,7 +144,11 @@
       <aside class="infobox" aria-label="Date pe scurt despre banană">
         <p class="infobox-titlu">Banana</p>
         <figure class="infobox-imagine">
-          <svg viewBox="0 0 120 80" role="img" aria-label="Desen cu o banană"><use href="#banana"/></svg>
+          <!-- Surpriză: 5 apăsări pe banană pornesc ploaia de banane -->
+          <button class="infobox-banana" id="infobox-banana" type="button"
+            aria-label="Desen cu o banană. Apas-o de 5 ori pentru o surpriză">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><use href="#banana"/></svg>
+          </button>
           <figcaption>Banana Cavendish, soiul cel mai răspândit în comerț</figcaption>
         </figure>
         <table>
@@ -271,7 +309,12 @@
         <h2>Știați că?</h2>
         <!-- aria-live: cititorul de ecran anunță faptul nou când se schimbă -->
         <p id="fact" aria-live="polite">Apasă butonul de mai jos.</p>
-        <button id="fact-btn" type="button">Încă un fapt 🍌</button>
+        <!-- Sursa apare doar la faptele luate de pe Wikipedia -->
+        <p class="fact-source" id="fact-source"></p>
+        <div class="fact-buttons">
+          <button id="fact-btn" type="button">Încă un fapt 🍌</button>
+          <button id="wiki-fact-btn" type="button">Fapt de pe Wikipedia 🌐</button>
+        </div>
       </section>
 
       <!-- Quiz: întrebările și logica sunt în quiz.js -->
@@ -303,6 +346,13 @@
             <button id="joc-start" type="button">Începe jocul</button>
           </div>
         </div>
+        <!-- Legătura spre al doilea joc, pe pagina lui -->
+        <aside class="game-promo" aria-label="Alt joc">
+          <p class="game-promo-titlu">🐒 Joc nou: Maimuța fugară</p>
+          <p>Maimuța culege banane, iar fermierul aleargă după ea. Cât de departe ajungi?</p>
+          <p class="game-promo-stats" id="game-promo-stats"></p>
+          <a class="game-promo-link" href="monkey-run.html">Joacă acum →</a>
+        </aside>
       </section>
 
       <section id="vezi-si">
@@ -311,6 +361,7 @@
           <li><a href="https://ro.wikipedia.org/wiki/Bananier">Bananier</a> – planta care face bananele</li>
           <li><a href="https://ro.wikipedia.org/wiki/Banan%C4%83_de_g%C4%83tit">Banană de gătit</a> (plantain)</li>
           <li><a href="https://ro.wikipedia.org/wiki/Lista_fructelor">Lista fructelor</a></li>
+          <li><a href="monkey-run.html">Maimuța fugară</a> – jocul nostru cu banane și un fermier supărat</li>
         </ul>
       </section>
 
@@ -359,10 +410,12 @@
   </div>
 
   <footer class="subsol">
-    <p>Ultima modificare a paginii: 17 noiembrie 2026.</p>
+    <p>Ultima modificare a paginii: 2 decembrie 2026.</p>
     <p>Făcut cu Claude Code, ca test. Cifrele sunt aproximative.</p>
+    <p>Psst: apasă de 5 ori banana din caseta cu date sau scrie „banana” pe tastatură. 🍌</p>
   </footer>
 
+  <script src="common.js"></script>
   <script src="script.js"></script>
   <script src="joc.js"></script>
   <script src="quiz.js"></script>

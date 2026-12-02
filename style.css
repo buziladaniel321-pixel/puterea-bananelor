@@ -107,7 +107,50 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
   background: var(--suprafata);
   box-shadow: 0 2px 6px rgba(140, 80, 20, 0.2);
 }
-.logo-icon svg { width: 32px; height: 22px; }
+.logo-icon svg { width: 32px; height: 22px; overflow: visible; }
+
+/* Banana din logo se curăță: apare miezul, iar cojile se desfac în jos */
+.peel-flesh { fill: #fff4c4; opacity: 0; transition: opacity 0.3s ease; }
+.peel-flap {
+  fill: var(--galben);
+  stroke: #e0a800;
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: view-box; /* punctul de rotire e în coordonatele desenului */
+  transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s ease;
+}
+.peel-flap-left { transform-origin: 86px 37px; transform: rotate(120deg); }
+.peel-flap-right { transform-origin: 99px 41px; transform: rotate(-150deg); }
+.logo-icon.is-peeled .peel-flesh,
+.logo-icon.is-peeled .peel-flap { opacity: 1; }
+.logo-icon.is-peeled .peel-flap { transform: none; }
+
+/* Maimuța de pe bara de progres (script.js o mută cu „translate”) */
+.progress-monkey {
+  position: absolute;
+  top: 100%;
+  left: 6px;
+  font-size: 1.3rem;
+  line-height: 1;
+  pointer-events: none; /* nu încurcă click-urile pe pagină */
+  filter: drop-shadow(0 2px 2px rgba(140, 80, 20, 0.3));
+  transition: translate 0.15s linear;
+}
+.progress-goal {
+  position: absolute;
+  top: calc(100% + 3px);
+  right: 10px;
+  width: 30px;
+  height: 20px;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+/* La finalul paginii, maimuța a mâncat banana și țopăie de bucurie */
+.topbar.is-finished .progress-goal { transform: scale(0); opacity: 0; }
+.topbar.is-finished .progress-monkey { animation: topaie 0.5s ease-in-out infinite alternate; }
+@keyframes topaie {
+  to { transform: translateY(-5px) rotate(-8deg); }
+}
 .logo-nume { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
 .logo-slogan { display: block; font-size: 0.75rem; letter-spacing: 0.05em; }
 
@@ -305,6 +348,18 @@ sup.ref { font-size: 0.72em; line-height: 0; }
   text-align: center;
 }
 .infobox-imagine svg { width: 100%; max-width: 200px; height: auto; }
+/* Banana e un buton (surpriza cu 5 apăsări), dar arată ca un desen */
+.infobox-banana {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+}
 .infobox-imagine figcaption { color: var(--text-slab); font-size: 0.82rem; }
 .infobox table { width: 100%; border-collapse: collapse; }
 .infobox th,
@@ -347,11 +402,18 @@ sup.ref { font-size: 0.72em; line-height: 0; }
 
 /* ---------- Cronologia ---------- */
 .timeline { margin: 0; padding: 0 0 0 4px; list-style: none; }
-.timeline li { position: relative; padding: 0 0 18px 28px; border-left: 3px solid var(--linie); }
-.timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.timeline li {
+  --pas: calc(var(--i, 0) * 0.25s); /* anii apar pe rând (--i îl pune script.js) */
+  position: relative;
+  padding: 0 0 18px 28px;
+  border-left: 3px solid transparent; /* doar loc pentru linie; linia e ::after */
+  transition: opacity 0.5s ease-out var(--pas), transform 0.5s ease-out var(--pas);
+}
+.timeline li:last-child { padding-bottom: 0; }
 .timeline li::before { /* bulina de pe linie */
   content: "";
   position: absolute;
+  z-index: 1; /* deasupra liniei */
   top: 4px;
   left: -10px;
   width: 17px;
@@ -360,7 +422,24 @@ sup.ref { font-size: 0.72em; line-height: 0; }
   border-radius: 50%;
   background: var(--mango);
   box-shadow: 0 0 0 2px var(--mango);
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) var(--pas);
 }
+.timeline li::after { /* linia până la anul următor */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  width: 3px;
+  background: var(--linie);
+  transform-origin: top;
+  transition: transform 0.5s ease-out calc(var(--pas) + 0.2s);
+}
+.timeline li:last-child::after { display: none; }
+/* Înainte să ajungi la cronologie (clasa o pune script.js) */
+.timeline-hidden li { opacity: 0; transform: translateX(-16px); }
+.timeline-hidden li::before { transform: scale(0); }
+.timeline-hidden li::after { transform: scaleY(0); }
 .timeline strong { display: block; color: var(--verde); font-family: var(--serif); font-size: 1.05rem; }
 
 /* ---------- Tabelul de nutriție ---------- */
@@ -416,6 +495,9 @@ sup.ref { font-size: 0.72em; line-height: 0; }
 }
 .fact-box h2 { margin-top: 16px; background: none; }
 #fact { min-height: 3.3em; font-size: 1.1rem; }
+.fact-source { min-height: 1.4em; margin: -4px 0 14px; color: var(--text-slab); font-size: 0.85rem; text-wrap: pretty; }
+.fact-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.fact-box button:disabled { opacity: 0.6; cursor: progress; }
 .fact-box button,
 .joc-ecran button,
 #quiz-next {
@@ -515,6 +597,110 @@ sup.ref { font-size: 0.72em; line-height: 0; }
 .joc-ecran p { margin: 0 0 10px; }
 .joc-titlu { font-family: var(--serif); font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 700; }
 
+/* Caseta spre al doilea joc */
+.game-promo {
+  max-width: 600px;
+  margin-top: 20px;
+  padding: 16px 20px;
+  border: 2px dashed var(--mango);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff1c2, var(--piersica));
+}
+.game-promo p { margin: 0 0 8px; }
+.game-promo-titlu { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
+.game-promo-stats { color: var(--verde); font-weight: 600; }
+.game-promo-stats:empty { display: none; }
+.game-promo-link,
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.game-promo-link { background: var(--text); color: var(--galben); }
+.game-promo-link:hover { background: var(--verde); color: var(--galben); text-decoration: none; }
+
+/* ---------- Butonul „Distribuie” ---------- */
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+.share-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--linie);
+  border-radius: 999px;
+  background: var(--suprafata);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition-property: transform, background-color, border-color;
+  transition-duration: 150ms;
+}
+.share-btn:hover { border-color: var(--mango); background: var(--piersica); }
+.share-btn:active { transform: scale(0.96); }
+.share-msg { color: var(--verde); font-size: 0.9rem; overflow-wrap: anywhere; }
+.share-msg:empty { display: none; }
+
+/* ---------- Ploaia de banane (o pornește common.js) ---------- */
+.banana-rain { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
+.banana-drop {
+  position: absolute;
+  top: -60px;
+  left: var(--x);
+  width: 48px;
+  height: 32px;
+  animation: cade var(--fall) ease-in var(--delay) forwards;
+}
+@keyframes cade {
+  to { transform: translateY(calc(100vh + 120px)) rotate(var(--spin)); }
+}
+
+/* ---------- Pagina „Maimuța fugară” ---------- */
+.back-link {
+  margin-left: auto;
+  background: var(--suprafata);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(140, 80, 20, 0.2);
+  white-space: nowrap;
+}
+.back-link:hover { color: var(--link); text-decoration: none; }
+.run-page {
+  max-width: 860px;
+  margin: 24px auto 0;
+  padding: 8px 32px 32px;
+  border: 1px solid var(--linie);
+  border-radius: 20px;
+  background: var(--suprafata);
+  box-shadow: var(--umbra);
+}
+.run-page h1 { margin-top: 16px; }
+.run-page .subtitle { margin-bottom: 16px; }
+.run-zona { max-width: none; }
+.run-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.run-actions button { min-height: 44px; }
+.run-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.run-controls button {
+  flex: 1 1 120px;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 2px solid var(--linie);
+  border-radius: 14px;
+  background: var(--fundal);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation; /* fără zoom la două atingeri rapide */
+  user-select: none;
+  -webkit-user-select: none;
+  transition-property: transform, background-color;
+  transition-duration: 100ms;
+}
+.run-controls button:active { transform: scale(0.97); background: var(--piersica); }
+.run-help ul { padding-left: 20px; }
+.run-help li { margin-bottom: 6px; }
+
 /* Secțiunea găsită de căutare „clipește” scurt */
 .gasit { border-radius: 12px; animation: stralucire 2s ease-out; }
 @keyframes stralucire {
@@ -577,6 +763,9 @@ sup.ref { font-size: 0.72em; line-height: 0; }
   .article { padding: 4px 16px 24px; border-radius: 16px; }
   .infobox { float: none; width: auto; margin: 0 0 24px; }
   .logo-slogan { display: none; }
+  .run-page { margin: 12px 8px 0; padding: 4px 14px 20px; border-radius: 16px; }
+  /* Pe telefon, jocul e prea scund pentru mesaje peste el: ecranul de start trece sub joc */
+  .run-zona .joc-ecran { position: static; border-top: 1px solid var(--linie); }
 }
 
 /* Telefon foarte îngust: din logo rămâne doar iconița */
@@ -602,4 +791,12 @@ sup.ref { font-size: 0.72em; line-height: 0; }
   .bara span { transition: none; }
   .top-counter-icon { animation: none; }
   button { transition: none !important; }
+  .progress-monkey,
+  .progress-goal,
+  .peel-flesh,
+  .peel-flap,
+  .timeline li,
+  .timeline li::before,
+  .timeline li::after { transition: none; }
+  .topbar.is-finished .progress-monkey { animation: none; }
 }

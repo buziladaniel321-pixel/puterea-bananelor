@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maimuța fugară · Bananopedia</title>
+  <meta name="description" content="Joc cu banane: maimuța culege banane, iar fermierul aleargă după ea. Cât de departe ajungi?">
+  <!-- Previzualizarea când trimiți linkul (WhatsApp, Facebook, Messenger) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bananopedia">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:title" content="Maimuța fugară 🐒 Joc cu banane">
+  <meta property="og:description" content="Culege banane și fugi de fermier! Cât de departe ajungi?">
+  <meta property="og:url" content="https://puterea-bananelor.vercel.app/monkey-run.html">
+  <meta property="og:image" content="https://puterea-bananelor.vercel.app/og-game.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="O maimuță care fuge cu banane, urmărită de un fermier cu plasă">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Desenul bananei: același ca pe Bananopedia (logo + ploaia de banane la record) -->
+  <svg class="ascuns" aria-hidden="true">
+    <defs>
+      <linearGradient id="coaja" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe680"/>
+        <stop offset="0.55" stop-color="#f6c744"/>
+        <stop offset="1" stop-color="#e0a800"/>
+      </linearGradient>
+    </defs>
+    <symbol id="banana" viewBox="0 0 120 80">
+      <path d="M98 10 L106 12 C110 56 62 84 14 62 C12 61 13 58 16 58 C56 64 92 46 98 10 Z" fill="url(#coaja)"/>
+      <path d="M24 61 C58 66 92 50 100 20" fill="none" stroke="#fff4b8" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <rect x="97" y="3" width="9" height="10" rx="2" fill="#7a5a2a"/>
+      <circle cx="15" cy="60" r="3" fill="#5a4020"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="logo" href="index.html">
+      <span class="logo-icon"><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#banana"/></svg></span>
+      <span class="logo-text">
+        <span class="logo-nume">Bananopedia</span>
+        <span class="logo-slogan">enciclopedia galbenă</span>
+      </span>
+    </a>
+    <a class="back-link" href="index.html">← Înapoi la articol</a>
+  </header>
+
+  <main class="run-page">
+    <h1>Maimuța fugară 🐒</h1>
+    <p class="subtitle">Culege banane. Când strângi 20, fermierul se trezește și pornește după tine!</p>
+
+    <div class="joc-panou">
+      <span>Scor: <b id="run-score">0</b></span>
+      <span>Banane: <b id="run-bananas">0</b></span>
+      <span>Record: <b id="run-record">0</b></span>
+    </div>
+    <div class="joc-zona run-zona">
+      <canvas id="run-canvas" width="800" height="400" role="img"
+        aria-label="Jocul Maimuța fugară: o maimuță aleargă spre dreapta și culege banane"></canvas>
+      <div class="joc-ecran" id="run-screen">
+        <p class="joc-titlu" id="run-title">Maimuța fugară 🐒</p>
+        <p id="run-text" aria-live="polite">Sari peste bușteni, apleacă-te sub crengi și nu te lăsa prins!</p>
+        <div class="run-actions">
+          <button id="run-start" type="button">Începe jocul</button>
+          <button id="run-share" type="button" hidden>Distribuie scorul 📤</button>
+        </div>
+        <p class="share-msg" id="run-share-msg" aria-live="polite"></p>
+      </div>
+    </div>
+    <!-- Anunță cititorului de ecran când se trezește fermierul -->
+    <p class="ascuns" id="run-status" aria-live="assertive"></p>
+
+    <div class="run-controls">
+      <button id="run-jump" type="button">⬆️ Sari</button>
+      <button id="run-duck" type="button">⬇️ Apleacă-te</button>
+      <button id="run-pause" type="button">⏸️ Pauză</button>
+    </div>
+
+    <section class="run-help">
+      <h2>Cum se joacă</h2>
+      <ul>
+        <li><b>Sari</b> peste bușteni și pietre: Space, săgeata ↑ sau o atingere pe ecranul jocului.
+          Poți sări încă o dată în aer.</li>
+        <li><b>Apleacă-te</b> sub crengi: săgeata ↓, butonul „Apleacă-te” sau trage cu degetul în jos pe joc.</li>
+        <li>Banana galbenă: <b>+10 puncte</b>. Banana aurie te face să fugi mai repede câteva secunde.
+          Banana maro e stricată și te încetinește.</li>
+        <li>Până se trezește fermierul, un obstacol lovit te costă 2 banane.</li>
+        <li>Când ai <b>20 de banane</b> (sau după 45 de secunde), fermierul se trezește. Fiecare obstacol lovit
+          îl aduce mai aproape, fiecare banană te ajută să scapi. Când e aproape, marginea din stânga se înroșește.</li>
+        <li>Pauză: tasta P sau butonul „Pauză”. Jocul se oprește singur și când schimbi fila.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="subsol">
+    <p><a href="index.html">Citește articolul „Puterea bananelor în lume”</a> sau joacă și „Prinde bananele”, la finalul lui.</p>
+    <p>Făcut cu Claude Code, ca test.</p>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="monkey-draw.js"></script>
+  <script src="monkey-run.js"></script>
+  <script src="monkey-controls.js"></script>
+</body>
+</html>

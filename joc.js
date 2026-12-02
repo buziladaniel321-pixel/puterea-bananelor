@@ -16,8 +16,7 @@ const scorEl = document.getElementById("joc-scor");
 const recordEl = document.getElementById("joc-record");
 const vieteEl = document.getElementById("joc-vieti");
 
-// Aceeași formă de banană ca în logo (desenul are 120 x 80)
-const formaBanana = new Path2D("M98 10 L106 12 C110 56 62 84 14 62 C12 61 13 58 16 58 C56 64 92 46 98 10 Z");
+// Forma bananei și desenul ei sunt în common.js (le folosește și Maimuța fugară)
 
 // Cele 3 feluri de banane
 const TIPURI = {
@@ -37,8 +36,7 @@ let ultimulTimp = 0;
 const taste = { stanga: false, dreapta: false };
 
 // Recordul rămâne salvat în browser (dacă browserul permite)
-let record = 0;
-try { record = Number(localStorage.getItem("banane-record")) || 0; } catch (e) {}
+let record = readStoredNumber("banane-record");
 recordEl.textContent = record;
 
 function porneste() {
@@ -123,7 +121,7 @@ function termina() {
   const recordNou = scor > record;
   if (recordNou) {
     record = scor;
-    try { localStorage.setItem("banane-record", record); } catch (e) {}
+    storeNumber("banane-record", record);
   }
   recordEl.textContent = record;
   ecranTitlu.textContent = recordNou ? "Record nou! 🎉" : "Joc terminat!";
@@ -164,23 +162,7 @@ function deseneazaBanana(b) {
   ctx.rotate(b.rotatie);
   ctx.scale(0.45, 0.45);
   ctx.translate(-60, -40); // ca banana să se învârtă în jurul mijlocului ei
-  if (b.tip === "aurie") {
-    ctx.shadowColor = "#ffd34d"; // strălucire
-    ctx.shadowBlur = 25;
-  }
-  ctx.fillStyle = TIPURI[b.tip].culoare;
-  ctx.fill(formaBanana);
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "#5a4020";
-  ctx.fillRect(97, 3, 9, 10); // codița
-  if (b.tip === "stricata") {
-    ctx.fillStyle = "#2e1f12"; // pete
-    [[40, 62, 5], [68, 59, 6], [90, 40, 4]].forEach(([x, y, r]) => {
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-  }
+  drawBanana(ctx, TIPURI[b.tip].culoare, { isGlowing: b.tip === "aurie", isRotten: b.tip === "stricata" });
   ctx.restore();
 }
 
